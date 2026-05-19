@@ -1,0 +1,249 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+}
+:root {
+  --dark: white;
+  --light: black;
+}
+body{
+    /* background: var(--light); */
+    transition: all ease .3s;
+}
+.drawer{
+    padding: 5px ;
+    border: 2px solid var(--dark);
+    position: relative;
+    width: 80px;
+    height: 30px;
+    display: none;
+    transition: all ease .5s;
+}
+.drawer span{
+    position: absolute;
+    color: var(--dark);
+    font-size: 20px;   
+}
+.open-menu{
+    position: absolute;  
+    left: 10px;
+    top: 0; 
+}
+.close-menu{
+    position: absolute;   
+    left: 7px;
+    top: 100%;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 20px;
+  align-items: center;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-block: 20px;
+  border-bottom: 2px solid var(--dark);
+}
+
+
+.logo{
+    width: 200px;
+}
+.logo img{
+    width: 100%;
+    height: 50px;
+    scale: 2;
+    filter: saturate(1000) contrast(99);
+    
+    object-fit: contain;
+}
+
+
+.navlist {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  list-style-type: none;
+}
+.navcompo {
+  font-size: 30px;
+  height: 40px;
+  overflow: hidden; 
+}
+.navanchor {
+  text-decoration: none;
+  text-transform: capitalize;
+  color: var(--dark);
+  position: relative;
+}
+.navanchor span{
+    position: relative;
+    top: 0%;
+    transition: top ease .5s;
+}
+.navlist li:nth-child(1) a::after{
+    content: "Home";
+}
+.navlist li:nth-child(2) a::after{
+    content: "about";
+}
+.navlist li:nth-child(3) a::after{
+    content: "service";
+}
+.navlist li:nth-child(4) a::after{
+    content: "work";
+}
+.navlist li:nth-child(5) a::after{
+    content: "contact";
+}
+.navanchor::after{
+    content: attr(title);
+    display: block;
+    position: absolute;
+    top: 130%;
+    transition: all ease .5s;
+}
+.navcompo:hover .navspan{
+    top: -130%;
+}
+.navcompo:hover .navanchor::after{
+    top: 0%;
+}
+
+
+#dropdown{
+    position: relative;
+}
+.dropdown-list{
+    position: absolute;
+}
+
+
+
+
+
+
+.theme-change{
+    width: 80px;
+    height: 40px;
+    border: 3px solid var(--dark);
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    transition: all ease .3s;
+    scale: 0;
+}
+.dark-light-dot{
+    width: 30px;
+    height: 30px;
+    background: #5C27B2;
+    background: #000;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    transition: all ease .3s;
+    
+}
+
+
+
+
+@media(max-width:1300px){
+    .navcompo {
+        font-size: 25px;
+        /* height: 25px; */
+        overflow: hidden;
+      }
+
+
+      .theme-change{
+        width: 70px;
+        height: 35px;
+        border: 2px solid var(--dark);
+        border-radius: 50px;
+        position: relative;
+    }
+    .dark-light-dot{
+        width: 25px;
+        height: 25px;
+        background: #5C27B2;
+        background: #000;
+        border-radius: 50%;
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        
+    }
+}
+
+@media(max-width:800px){
+    .navlist{
+        flex-direction: column;
+    }
+    .navbar{
+        border: none;
+        position: fixed;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        left:0;
+        top:0;
+        transition: all ease .5s;
+        left: -100%;
+        background: #000;
+        z-index: 99;
+    }
+    .navcompo {
+        font-size: 30px;
+        overflow: hidden;
+      }
+    .logo{
+        position: absolute;
+        top: 20px;
+        left: 0px;
+        top: 30px;
+        scale: .9;
+    }
+    .theme-change{
+        position: absolute  ;
+        top: 20px;
+        right: 20px;
+    }
+
+
+
+    .drawer{
+        padding: 5px ;
+        border: 2px solid var(--dark);
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 80px;
+        height: 30px;
+        display: block;
+        overflow: hidden;
+        z-index: 99;
+    }
+    .drawer span{
+        position: absolute;
+        color: var(--dark);
+        font-size: 20px;
+        transition: top ease .5s;
+    }
+    .open-menu{
+        position: absolute;  
+        left: 10px;
+        top: 0; 
+    }
+    .close-menu{
+        position: absolute;   
+        left: 7px;
+        top: 100%;
+    }
+}
